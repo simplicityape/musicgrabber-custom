@@ -19,3 +19,5 @@ services:
       DB_PATH: /data/music_grabber.db
       PUID: ${PUID}
       PGID: ${PGID}
+      # Look again at night for songs a bulk import couldn't get. Remove the # to turn it on.
+      # RETRY_MISSING: "true"

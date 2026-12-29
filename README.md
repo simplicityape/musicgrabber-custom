@@ -58,6 +58,18 @@ To watch what it decides:
 docker compose logs -f | grep -E "Real album|Album cover"
 ```
 
+## Turn on the nightly retry
+
+Songs a bulk import couldn't get can be looked for again at night, about 1, 2, 4, 7 and 14 nights later. It's off until you add this under `environment:` in your compose file:
+
+```yaml
+      RETRY_MISSING: "true"
+```
+
+If your lines there start with a dash, write it as `- RETRY_MISSING=true`. Then run `docker compose up -d`.
+
+It starts at 2 AM by the container's clock, or at 8 AM if that clock is on UTC, which is 2 or 3 AM US Central. To pick the hour yourself, add `RETRY_MISSING_HOUR: "4"`. Albums, watched playlists and watched artists aren't included, because MusicGrabber has its own ways to fill those.
+
 ## Good to know
 
 - Only new downloads get fixed. Music you already have isn't touched.

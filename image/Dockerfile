@@ -10,3 +10,5 @@ COPY interrupted.py /opt/musicgrabber/interrupted.py
 COPY ingest/playlist_reads.py /opt/musicgrabber/ingest/playlist_reads.py
 COPY routes/bulk.py /opt/musicgrabber/routes/bulk.py
 COPY static/js/bulk.js /opt/musicgrabber/static/js/bulk.js
+COPY ingest/missing_retry.py /opt/musicgrabber/ingest/missing_retry.py
+COPY app.py /opt/musicgrabber/app.py

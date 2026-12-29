@@ -1,0 +1,12 @@
+# The official v4.8.1 image plus the files changed in this fork.
+FROM g33kphr33k/musicgrabber@sha256:5831dd4772bf454e4fc5ebbd6febe086ea47dde28912e7c78d7edf16b1a44e20
+# File a song straight into its album folder, not Singles first
+ENV AUTO_ALBUM_SINGLES=true
+COPY routes/jobs.py /opt/musicgrabber/routes/jobs.py
+COPY downloads/finish.py /opt/musicgrabber/downloads/finish.py
+COPY real_album.py /opt/musicgrabber/real_album.py
+COPY core/db.py /opt/musicgrabber/core/db.py
+COPY interrupted.py /opt/musicgrabber/interrupted.py
+COPY ingest/playlist_reads.py /opt/musicgrabber/ingest/playlist_reads.py
+COPY routes/bulk.py /opt/musicgrabber/routes/bulk.py
+COPY static/js/bulk.js /opt/musicgrabber/static/js/bulk.js

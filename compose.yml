@@ -21,3 +21,5 @@ services:
       PGID: ${PGID}
       # Look again at night for songs a bulk import couldn't get. Remove the # to turn it on.
       # RETRY_MISSING: "true"
+      # Make a bulk import's playlist in Plex too. Connect Plex in Settings first, then remove the #.
+      # PLEX_PLAYLISTS: "true"

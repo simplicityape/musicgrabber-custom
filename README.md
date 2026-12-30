@@ -70,6 +70,29 @@ If your lines there start with a dash, write it as `- RETRY_MISSING=true`. Then 
 
 It starts at 2 AM by the container's clock, or at 8 AM if that clock is on UTC, which is 2 or 3 AM US Central. To pick the hour yourself, add `RETRY_MISSING_HOUR: "4"`. Albums, watched playlists and watched artists aren't included, because MusicGrabber has its own ways to fill those.
 
+## Make your playlists in Plex too
+
+When a bulk import with a playlist finishes, MusicGrabber can make that playlist in Plex, with the same name and song order. It's off until you turn it on:
+
+1. In MusicGrabber's Settings, fill in your Plex address and token.
+2. Add this under `environment:` in your compose file, then run `docker compose up -d`:
+
+```yaml
+      PLEX_PLAYLISTS: "true"
+```
+
+If your lines there start with a dash, write it as `- PLEX_PLAYLISTS=true`.
+
+Then import a playlist with **Create M3U playlist from these songs** ticked. The Plex playlist appears once the import is done and Plex has found the new songs.
+
+- Plex has to use the same music folder that MusicGrabber saves to.
+- Songs you already had are included. Songs it couldn't get are left out. With the nightly retry on, they're added when it finds them.
+- Importing a playlist again under the same name adds the new songs to the one you have. It never removes songs, and a song you took out in Plex stays out.
+- The playlist shows up for the Plex account the token belongs to.
+- Only bulk imports do this, not watched playlists.
+
+To see what it did: `docker compose logs | grep "Plex playlist"`
+
 ## Good to know
 
 - Only new downloads get fixed. Music you already have isn't touched.

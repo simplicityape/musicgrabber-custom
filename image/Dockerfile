@@ -19,3 +19,5 @@ COPY core/settings.py /opt/musicgrabber/core/settings.py
 COPY core/models.py /opt/musicgrabber/core/models.py
 COPY static/js/settings.js /opt/musicgrabber/static/js/settings.js
 COPY static/index.html /opt/musicgrabber/static/index.html
+COPY downloads/plex_new_playlists.py /opt/musicgrabber/downloads/plex_new_playlists.py
+COPY downloads/m3u.py /opt/musicgrabber/downloads/m3u.py

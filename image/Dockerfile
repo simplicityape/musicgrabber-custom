@@ -12,3 +12,10 @@ COPY routes/bulk.py /opt/musicgrabber/routes/bulk.py
 COPY static/js/bulk.js /opt/musicgrabber/static/js/bulk.js
 COPY ingest/missing_retry.py /opt/musicgrabber/ingest/missing_retry.py
 COPY app.py /opt/musicgrabber/app.py
+COPY library/upgrades.py /opt/musicgrabber/library/upgrades.py
+COPY library/single_upgrades.py /opt/musicgrabber/library/single_upgrades.py
+COPY library/plex_playlists.py /opt/musicgrabber/library/plex_playlists.py
+COPY core/settings.py /opt/musicgrabber/core/settings.py
+COPY core/models.py /opt/musicgrabber/core/models.py
+COPY static/js/settings.js /opt/musicgrabber/static/js/settings.js
+COPY static/index.html /opt/musicgrabber/static/index.html
